@@ -312,93 +312,118 @@ cd "$POLY_CORE_PATH/src" && bazel run //devops/polyctx -- profile <region>
 
 ---
 
-## Detailed References
+## 📚 Reference Docs (Dynamic — Read from Local Repos)
 
-Read the appropriate reference file based on your task:
+This skill reads reference docs **dynamically** from your local clones of `builder-knowledge` and `agent-deployments`. This keeps docs up-to-date without manual syncing.
 
-### Writing Code
-- [Writing Functions](references/agent-studio-writing-functions.md) — Python function patterns
-- [Anti-Patterns](references/agent-studio-anti-patterns.md) — Common mistakes to avoid
-- [State and Metrics](references/agent-studio-state-and-metrics.md) — State variables, metrics
+### Auto-Detection
 
-### Agent Configuration  
-- [Flows](references/agent-studio-flows.md) — Flow step definitions
-- [Topics](references/agent-studio-topics.md) — Knowledge base topics
-- [Entities](references/agent-studio-entities.md) — Entity definitions
-- [Low-Code Flows](references/agent-studio-low-code-flows.md) — Visual flow builder
-- [Utterances](references/agent-studio-utterances.md) — Hard-coded speech
-- [Conversation Style](references/agent-studio-conversation-style.md) — TTS and style
-- [Handoffs](references/agent-studio-handoffs.md) — Transfer configuration
-- [Lifecycle Functions](references/agent-studio-lifecycle-functions.md) — Start/end functions
-- [Experimental Config](references/agent-studio-experimental-config.md) — Feature flags
+On first use, find the repos by checking these paths in order:
 
-### Debugging
-- [Call Diagnostics](references/call-diagnostics.md) — Debugging calls
-- [Call Diagnostics Datadog](references/call-diagnostics-datadog.md) — Datadog integration
-- [Call Service Architecture](references/call-service-architecture.md) — System architecture
+**builder-knowledge:**
+1. `~/builder-knowledge`
+2. `~/code/builder-knowledge`
+3. `~/repos/builder-knowledge`
+4. `~/polyai/builder-knowledge`
 
-### Workflow
-- [PR and Jira Workflow](references/pr-and-jira-workflow.md) — PR format, Jira requirements
-- [Git Workflow](references/git-workflow.md) — Branch strategy
+**agent-deployments:**
+1. `~/agent-deployments`
+2. `~/code/agent-deployments`
+3. `~/repos/agent-deployments`
+4. `~/polyai/agent-deployments`
 
-### ADK Rules (builder-knowledge dist/adk)
+If found, record the paths in `~/.openclaw/workspace/TOOLS.md` under a `## PolyAI Repos` section:
+```markdown
+## PolyAI Repos
+- builder-knowledge: ~/builder-knowledge
+- agent-deployments: ~/agent-deployments
+```
 
-Native ADK format (YAML steps, flow_config.yaml, Python with `from _gen import *`). Use these when working on ADK-based projects.
+**If not found:** Ask the user where they cloned these repos and record the answer.
 
-**Deployment:**
-- [Agent Settings](references/adk-rules/deployment/agent-settings.md)
-- [Template Reference Syntax](references/adk-rules/deployment/template-reference-syntax.md)
-- [Variant Attributes](references/adk-rules/deployment/variant-attributes.md)
+### What to Read and When
 
-**Entities:**
-- [Entity Types Reference](references/adk-rules/entities/entity-types-reference.md)
-- [Entity Usage in Steps](references/adk-rules/entities/entity-usage-in-steps.md)
+Read the relevant docs **on demand** — don't load everything upfront.
 
-**Flows:**
-- [Advanced Step Structure](references/adk-rules/flows/advanced-step-structure.md)
-- [ASR and DTMF Config](references/adk-rules/flows/asr-and-dtmf-config.md)
-- [Blueprint: Appointment Scheduling](references/adk-rules/flows/blueprint-appointment-scheduling.md)
-- [Blueprint: Auth Verification](references/adk-rules/flows/blueprint-auth-verification.md)
-- [Blueprint: Linear Collection](references/adk-rules/flows/blueprint-linear-collection.md)
-- [Blueprint: Lookup and Manage](references/adk-rules/flows/blueprint-lookup-and-manage.md)
-- [Clean Flow Exits](references/adk-rules/flows/clean-flow-exits.md)
-- [Default Step Structure](references/adk-rules/flows/default-step-structure.md)
-- [Effective Step Prompts](references/adk-rules/flows/effective-step-prompts.md)
-- [Flow Entry Topics](references/adk-rules/flows/flow-entry-topics.md)
-- [Flow Navigation and Transitions](references/adk-rules/flows/flow-navigation-and-transitions.md)
-- [Flow Structure Best Practices](references/adk-rules/flows/flow-structure-best-practices.md)
-- [Step Types](references/adk-rules/flows/step-types.md)
+#### Writing Functions
+Read from `{agent-deployments}/.cursor/rules/`:
+- `agent-studio-writing-functions.mdc` — function patterns
+- `agent-studio-anti-patterns.mdc` — what NOT to do
 
-**Functions:**
-- [Common Anti-Patterns](references/adk-rules/functions/common-anti-patterns.md)
-- [Conv Output and Control](references/adk-rules/functions/conv-output-and-control.md)
-- [Conv Services Reference](references/adk-rules/functions/conv-services-reference.md)
-- [Conv State and Entities](references/adk-rules/functions/conv-state-and-entities.md)
-- [Error Handling Pattern](references/adk-rules/functions/error-handling-pattern.md)
-- [Flow Object Reference](references/adk-rules/functions/flow-object-reference.md)
-- [Function File Structure](references/adk-rules/functions/function-file-structure.md)
-- [Function Return Values](references/adk-rules/functions/function-return-values.md)
-- [Set Current Datetime](references/adk-rules/functions/set-current-datetime.md)
-- [Utility Module Pattern](references/adk-rules/functions/utility-module-pattern.md)
+Read from `{builder-knowledge}/rules/functions/`:
+- `function-file-structure.md`, `function-return-values.md`
+- `common-anti-patterns.md`, `error-handling-pattern.md`
+- `conv-state-and-entities.md`, `conv-output-and-control.md`
+- `conv-services-reference.md`, `flow-object-reference.md`
 
-**Prompting:**
-- [Avoid Repetitive Patterns](references/adk-rules/prompting/avoid-repetitive-patterns.md)
-- [Brevity Principle](references/adk-rules/prompting/brevity-principle.md)
-- [Natural Register](references/adk-rules/prompting/natural-register.md)
-- [No Deterministic Logic in Prompts](references/adk-rules/prompting/no-deterministic-logic-in-prompts.md)
-- [Social Presence](references/adk-rules/prompting/social-presence.md)
-- [Step Prompt Structure](references/adk-rules/prompting/step-prompt-structure.md)
-- [Topic Structure](references/adk-rules/prompting/topic-structure.md)
-- [TTS-Friendly Prompting](references/adk-rules/prompting/tts-friendly-prompting.md)
+#### Writing Flows / Steps
+Read from `{agent-deployments}/.cursor/rules/`:
+- `agent-studio-flows.mdc` — flow/step definitions
+- `agent-studio-low-code-flows.mdc` — visual flow builder
 
-**State:**
-- [Error Handling Overview](references/adk-rules/state/error-handling-overview.md)
-- [Managing Variables](references/adk-rules/state/managing-variables.md)
-- [Metrics Best Practices](references/adk-rules/state/metrics-best-practices.md)
-- [Using Variables in Prompts](references/adk-rules/state/using-variables-in-prompts.md)
+Read from `{builder-knowledge}/rules/flows/`:
+- `flow-structure-best-practices.md`, `step-types.md`
+- `default-step-structure.md`, `advanced-step-structure.md`
+- `flow-navigation-and-transitions.md`, `clean-flow-exits.md`
+- `asr-and-dtmf-config.md`, `effective-step-prompts.md`
+- Blueprints: `blueprint-*.md` (auth, scheduling, collection, lookup)
+- Value collection: `value-collection/*.md` (addresses, dates, emails, names, phones, numeric IDs)
 
-## Source Files
+#### Prompting / Conversation Design
+Read from `{builder-knowledge}/rules/prompting/`:
+- `step-prompt-structure.md`, `topic-structure.md`
+- `brevity-principle.md`, `natural-register.md`
+- `tts-friendly-prompting.md`, `social-presence.md`
+- `avoid-repetitive-patterns.md`, `no-deterministic-logic-in-prompts.md`
 
-Reference files are symlinked from:
-- `~/agent-deployments/.cursor/rules/`
-- `~/agent-deployments/CLAUDE.md`
+Read from `{agent-deployments}/.cursor/rules/`:
+- `agent-studio-conversation-style.mdc`
+
+#### Topics / Entities / Utterances
+Read from `{agent-deployments}/.cursor/rules/`:
+- `agent-studio-topics.mdc`, `agent-studio-entities.mdc`, `agent-studio-utterances.mdc`
+
+Read from `{builder-knowledge}/rules/entities/`:
+- `entity-types-reference.md`, `entity-usage-in-steps.md`
+
+#### Handoffs / Config / Lifecycle
+Read from `{agent-deployments}/.cursor/rules/`:
+- `agent-studio-handoffs.mdc`, `agent-studio-lifecycle-functions.mdc`
+- `agent-studio-experimental-config.mdc`, `agent-studio-state-and-metrics.mdc`
+
+Read from `{builder-knowledge}/rules/deployment/`:
+- `agent-settings.md`, `template-reference-syntax.md`, `variant-attributes.md`
+- `handoff-configuration.md`, `voice-configuration.md`
+
+Read from `{builder-knowledge}/rules/state/`:
+- `managing-variables.md`, `metrics-best-practices.md`
+- `error-handling-overview.md`, `using-variables-in-prompts.md`
+
+#### Call Debugging
+Read from `{agent-deployments}/.cursor/rules/`:
+- `call-diagnostics.mdc`, `call-diagnostics-datadog.mdc`
+- `call-service-architecture.mdc`
+
+Also see: [VAD/ASR Log Patterns](references/datadog-vad-asr-logs.md) (bundled with this skill)
+
+#### PR / Git Workflow
+Read from `{agent-deployments}/.cursor/rules/`:
+- `pr-and-jira-workflow.mdc`
+
+Also see: [Jira Misc Tickets](references/jira-misc-tickets.md) (bundled with this skill)
+
+#### Integrations
+Read from `{builder-knowledge}/rules/integrations/`:
+- `salesforce-integration.md`, `zendesk-integration.md`
+- `servicenow-integration.md`, `opentable-integration.md`
+- `twilio-lookups.md`, `liveres-integration.md`
+
+### Staying Current
+
+Before reading reference docs, pull latest:
+```bash
+cd {builder-knowledge} && git pull --ff-only
+cd {agent-deployments} && git pull --ff-only
+```
+
+This ensures you always have the latest patterns and rules without needing to update the skill itself.
