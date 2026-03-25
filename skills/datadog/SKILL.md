@@ -146,6 +146,10 @@ curl -s -X POST "https://api.$DD_SITE/api/v2/logs/events/search" \
 
 Usage: `ddlogs "@call_sid:OUT-xxx" "now-1d" 50`
 
+## Deep Dives
+
+- [VAD / ASR / Turn-Taking Debugging](references/vad-asr-turn-taking.md) — investigating voice latency, interruptions, barge-in, and turn-taking issues
+
 ## API Reference
 
 - Logs: https://docs.datadoghq.com/api/latest/logs/
