@@ -251,6 +251,29 @@ SECRETS_EOF
   prompt_secret "Jira email" "JIRA_EMAIL"
 fi
 
+# ── 10. Configure Bedrock (if AWS creds available) ────────────────────────────
+header "Model provider"
+BEDROCK_REGION="${AWS_REGION:-${AWS_DEFAULT_REGION:-us-east-1}}"
+
+if [[ -n "${AWS_ACCESS_KEY_ID:-}" ]] || [[ -n "${AWS_PROFILE:-}" ]] \
+   || aws sts get-caller-identity &>/dev/null 2>&1; then
+  info "AWS credentials detected — configuring Amazon Bedrock..."
+  openclaw config set agents.defaults.model.primary \
+    "amazon-bedrock/us.anthropic.claude-sonnet-4-6-v2:0" 2>/dev/null \
+    && success "Default model: Amazon Bedrock (Claude Sonnet 4.6)" \
+    || warn "Could not set Bedrock model — run: openclaw config set agents.defaults.model.primary amazon-bedrock/us.anthropic.claude-sonnet-4-6-v2:0"
+
+  openclaw config set models.bedrockDiscovery.enabled true 2>/dev/null || true
+  openclaw config set models.bedrockDiscovery.region "$BEDROCK_REGION" 2>/dev/null || true
+  success "Bedrock discovery enabled (region: $BEDROCK_REGION)"
+  echo ""
+  info "  ℹ️  No Anthropic API key needed — using PolyAI AWS org via Bedrock"
+else
+  warn "No AWS credentials found — skipping Bedrock setup"
+  warn "You'll need an Anthropic API key: platform.anthropic.com/api-keys"
+  warn "Or add AWS credentials and re-run: ./install.sh --upgrade"
+fi
+
 # ── Done ──────────────────────────────────────────────────────────────────────
 echo ""
 echo -e "${GREEN}${BOLD}  ✅ PolyClaw installed!${NC}"
